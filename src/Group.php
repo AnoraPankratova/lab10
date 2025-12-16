@@ -2,19 +2,23 @@
 
 namespace App;
 
-class Group {
+class Group
+{
   public string $groupName;
   public array $students = [];
 
-  public function __construct(string $groupName) {
+  public function __construct(string $groupName)
+  {
     $this->groupName = $groupName;
   }
 
-  public function addStudent(Students $student): void {
+  public function addStudent(Students $student): void
+  {
     $this->students[] = $student;
   }
 
-  public function getGroupAverage(): float {
+  public function getGroupAverage(): float
+  {
     if (empty($this->students)) {
       return 0;
     }
@@ -25,7 +29,8 @@ class Group {
     return $total / count($this->students);
   }
 
-  public function getBestStudent(): ?Students {
+  public function getBestStudent(): ?Students
+  {
     if (empty($this->students)) {
       return null;
     }
